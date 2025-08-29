@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แพลตฟอร์มแสดงสินค้า</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4">
+    <div class="container mx-auto max-w-4xl">
+        <h1 class="text-4xl font-extrabold text-center text-gray-800 mb-8 mt-4 rounded-lg bg-white p-4 shadow-md">
+            แพลตฟอร์มแสดงสินค้าของคุณ
+        </h1>
+
+        <!-- ส่วนสำหรับเพิ่มสินค้าใหม่ -->
+        <div class="bg-white p-6 rounded-lg shadow-xl mb-8">
+            <h2 class="text-2xl font-bold text-gray-700 mb-4">เพิ่มสินค้าใหม่</h2>
+            <form id="productForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="productImageUpload" class="block text-sm font-medium text-gray-700">อัปโหลดรูปภาพสินค้า</label>
+                    <input type="file" id="productImageUpload" accept="image/*" class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    <p class="text-xs text-gray-500 mt-1">เลือกไฟล์รูปภาพจากเครื่องของคุณ</p>
+                </div>
+                <div>
+                    <label for="productName" class="block text-sm font-medium text-gray-700">ชื่อสินค้า</label>
+                    <input type="text" id="productName" class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" placeholder="ป้อนชื่อสินค้า" required>
+                </div>
+                <div class="md:col-span-2">
+                    <label for="productDescription" class="block text-sm font-medium text-gray-700">รายละเอียดสินค้า</label>
+                    <textarea id="productDescription" rows="3" class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" placeholder="ป้อนรายละเอียดสินค้าอย่างครบถ้วน" required></textarea>
+                </div>
+                <div>
+                    <label for="productPrice" class="block text-sm font-medium text-gray-700">ราคา (บาท)</label>
+                    <input type="number" id="productPrice" min="0" step="0.01" class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" placeholder="0.00" required>
+                </div>
+                <div class="md:col-span-2 flex justify-end">
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105">
+                        เพิ่มสินค้า
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ส่วนแสดงสินค้า -->
+        <div id="productList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- สินค้าจะถูกเพิ่มที่นี่ -->
+
+            <!-- ตัวอย่างสินค้า 1 -->
+            <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105">
+                <img src="https://placehold.co/400x300/F0F9FF/0C4A6E?text=สินค้าตัวอย่าง+1" alt="สินค้าตัวอย่าง 1" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">เสื้อยืดผ้าฝ้ายพรีเมียม</h3>
+                    <p class="text-gray-600 text-sm mb-3">เสื้อยืดผ้าฝ้ายคุณภาพสูง นุ่มสบาย ระบายอากาศได้ดี เหมาะสำหรับทุกวัน</p>
+                    <div class="flex justify-between items-center mt-4">
+                        <span class="text-2xl font-bold text-blue-600">฿ 350.00</span>
+                        <button class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg shadow-md text-sm">
+                            ดูรายละเอียด
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ตัวอย่างสินค้า 2 -->
+            <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105">
+                <img src="https://placehold.co/400x300/F0F9FF/0C4A6E?text=สินค้าตัวอย่าง+2" alt="สินค้าตัวอย่าง 2" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">รองเท้าผ้าใบแฟชั่น</h3>
+                    <p class="text-gray-600 text-sm mb-3">รองเท้าผ้าใบดีไซน์ทันสมัย ใส่สบาย เข้าได้กับทุกลุค</p>
+                    <div class="flex justify-between items-center mt-4">
+                        <span class="text-2xl font-bold text-blue-600">฿ 1,290.00</span>
+                        <button class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg shadow-md text-sm">
+                            ดูรายละเอียด
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('productForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // ป้องกันการรีเฟรชหน้าเว็บ
+
+            const productImageInput = document.getElementById('productImageUpload');
+            const productName = document.getElementById('productName').value;
+            const productDescription = document.getElementById('productDescription').value;
+            const productPrice = parseFloat(document.getElementById('productPrice').value).toFixed(2);
+
+            const productList = document.getElementById('productList');
+
+            // ใช้ FileReader เพื่ออ่านไฟล์รูปภาพ
+            if (productImageInput.files && productImageInput.files[0]) {
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    const productImageSrc = e.target.result;
+
+                    // สร้าง card สินค้าใหม่
+                    const newProductCard = document.createElement('div');
+                    newProductCard.classList.add('product-card', 'bg-white', 'rounded-lg', 'shadow-lg', 'overflow-hidden', 'transition-transform', 'duration-300', 'ease-in-out', 'hover:scale-105');
+                    newProductCard.innerHTML = `
+                        <img src="${productImageSrc}" alt="${productName}" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">${productName}</h3>
+                            <p class="text-gray-600 text-sm mb-3">${productDescription}</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-2xl font-bold text-blue-600">฿ ${productPrice}</span>
+                                <button class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg shadow-md text-sm">
+                                    ดูรายละเอียด
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    productList.prepend(newProductCard); // เพิ่มสินค้าใหม่ไว้ด้านบนสุด
+
+                    // ล้างฟอร์ม
+                    document.getElementById('productForm').reset();
+                };
+
+                reader.readAsDataURL(productImageInput.files[0]); // อ่านไฟล์เป็น Data URL
+            } else {
+                // หากไม่มีรูปภาพถูกเลือก ให้ใช้ placeholder image
+                const placeholderImageSrc = 'https://placehold.co/400x300/CCCCCC/333333?text=ไม่มีรูปภาพ';
+
+                const newProductCard = document.createElement('div');
+                newProductCard.classList.add('product-card', 'bg-white', 'rounded-lg', 'shadow-lg', 'overflow-hidden', 'transition-transform', 'duration-300', 'ease-in-out', 'hover:scale-105');
+                newProductCard.innerHTML = `
+                    <img src="${placeholderImageSrc}" alt="${productName}" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">${productName}</h3>
+                        <p class="text-gray-600 text-sm mb-3">${productDescription}</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-2xl font-bold text-blue-600">฿ ${productPrice}</span>
+                            <button class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg shadow-md text-sm">
+                                ดูรายละเอียด
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                productList.prepend(newProductCard); // เพิ่มสินค้าใหม่ไว้ด้านบนสุด
+
+                // ล้างฟอร์ม
+                document.getElementById('productForm').reset();
+            }
+        });
+    </script>
+</body>
+</html>
